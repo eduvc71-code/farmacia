@@ -3,6 +3,20 @@ const sequelize = require('../config/database');
 const Usuario = require('./Usuario');
 const Producto = require('./Producto');
 const Venta = require('./Venta');
+const Cliente = require('./Cliente');
+
+const models = {
+  Usuario,
+  Producto,
+  Venta,
+  Cliente,
+};
+
+Object.values(models).forEach((model) => {
+  if (typeof model.associate === 'function') {
+    model.associate(models);
+  }
+});
 
 let databaseReady = false;
 
@@ -42,6 +56,7 @@ module.exports = {
   Usuario,
   Producto,
   Venta,
+  Cliente,
   initializeDatabase,
   isDatabaseReady,
 };

@@ -47,16 +47,20 @@ CREATE TABLE IF NOT EXISTS productos (
 
 CREATE TABLE IF NOT EXISTS clientes (
     id SERIAL PRIMARY KEY,
-    tipo_documento VARCHAR(20) NOT NULL CHECK (tipo_documento IN ('CI', 'NIT')),
-    numero_documento VARCHAR(20) NOT NULL,
+    tipo_documento VARCHAR(20) NOT NULL DEFAULT 'NINGUNO' CHECK (tipo_documento IN ('CI', 'NIT', 'NINGUNO')),
+    numero_documento VARCHAR(20),
     nombre_razon_social VARCHAR(200) NOT NULL,
     direccion VARCHAR(200),
     telefono VARCHAR(20),
     email VARCHAR(100),
-    tipo_cliente VARCHAR(20) DEFAULT 'normal' CHECK (tipo_cliente IN ('normal', 'frecuente', 'empresa')),
+    tipo_cliente VARCHAR(30) DEFAULT 'normal' CHECK (tipo_cliente IN ('normal', 'frecuente', 'empresa', 'descuento_especial')),
     puntos_fidelidad INTEGER DEFAULT 0 CHECK (puntos_fidelidad >= 0),
+    descuento_porcentaje NUMERIC(5,2) NOT NULL DEFAULT 0.00 CHECK (descuento_porcentaje >= 0 AND descuento_porcentaje <= 100),
+    fecha_nacimiento DATE,
+    observaciones TEXT,
     estado BOOLEAN DEFAULT TRUE,
-    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS ventas (
@@ -211,6 +215,10 @@ CREATE INDEX IF NOT EXISTS idx_movimientos_producto ON movimientos_inventario (p
 CREATE INDEX IF NOT EXISTS idx_movimientos_fecha ON movimientos_inventario (fecha);
 
 CREATE INDEX IF NOT EXISTS idx_clientes_numero_documento ON clientes (numero_documento);
+CREATE INDEX IF NOT EXISTS idx_clientes_nombre ON clientes (nombre_razon_social);
+CREATE INDEX IF NOT EXISTS idx_clientes_telefono ON clientes (telefono);
+CREATE INDEX IF NOT EXISTS idx_clientes_tipo ON clientes (tipo_cliente);
+CREATE INDEX IF NOT EXISTS idx_clientes_estado ON clientes (estado);
 CREATE INDEX IF NOT EXISTS idx_ventas_fecha_estado ON ventas (fecha_venta, estado);
 CREATE INDEX IF NOT EXISTS idx_detalle_ventas_venta ON detalle_ventas (venta_id);
 CREATE INDEX IF NOT EXISTS idx_detalle_ventas_producto ON detalle_ventas (producto_id);
