@@ -9,16 +9,16 @@ module.exports = {
 
   async down(queryInterface) {
     await queryInterface.sequelize.query(`
-      DROP TABLE IF EXISTS configuracion CASCADE;
+      DROP TABLE IF EXISTS configuraciones CASCADE;
       DROP TABLE IF EXISTS logs_sistema CASCADE;
       DROP TABLE IF EXISTS movimientos_inventario CASCADE;
-      DROP TABLE IF EXISTS detalle_recetas CASCADE;
+      DROP TABLE IF EXISTS detalles_recetas CASCADE;
       DROP TABLE IF EXISTS recetas CASCADE;
-      DROP TABLE IF EXISTS detalle_ordenes_compra CASCADE;
+      DROP TABLE IF EXISTS detalles_ordenes_compra CASCADE;
       DROP TABLE IF EXISTS ordenes_compra CASCADE;
       DROP TABLE IF EXISTS proveedores CASCADE;
       DROP TABLE IF EXISTS facturas CASCADE;
-      DROP TABLE IF EXISTS detalle_ventas CASCADE;
+      DROP TABLE IF EXISTS detalles_ventas CASCADE;
       DROP TABLE IF EXISTS ventas CASCADE;
       DROP TABLE IF EXISTS clientes CASCADE;
       DROP TABLE IF EXISTS productos CASCADE;

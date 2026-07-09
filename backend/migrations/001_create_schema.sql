@@ -78,7 +78,7 @@ CREATE TABLE IF NOT EXISTS ventas (
     observaciones TEXT
 );
 
-CREATE TABLE IF NOT EXISTS detalle_ventas (
+CREATE TABLE IF NOT EXISTS detalles_ventas (
     id SERIAL PRIMARY KEY,
     venta_id INTEGER REFERENCES ventas(id) NOT NULL,
     producto_id INTEGER REFERENCES productos(id) NOT NULL,
@@ -131,7 +131,7 @@ CREATE TABLE IF NOT EXISTS ordenes_compra (
     observaciones TEXT
 );
 
-CREATE TABLE IF NOT EXISTS detalle_ordenes_compra (
+CREATE TABLE IF NOT EXISTS detalles_ordenes_compra (
     id SERIAL PRIMARY KEY,
     orden_id INTEGER REFERENCES ordenes_compra(id) NOT NULL,
     producto_id INTEGER REFERENCES productos(id) NOT NULL,
@@ -155,7 +155,7 @@ CREATE TABLE IF NOT EXISTS recetas (
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS detalle_recetas (
+CREATE TABLE IF NOT EXISTS detalles_recetas (
     id SERIAL PRIMARY KEY,
     receta_id INTEGER REFERENCES recetas(id) NOT NULL,
     producto_id INTEGER REFERENCES productos(id) NOT NULL,
@@ -190,7 +190,7 @@ CREATE TABLE IF NOT EXISTS logs_sistema (
     fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS configuracion (
+CREATE TABLE IF NOT EXISTS configuraciones (
     id SERIAL PRIMARY KEY,
     clave VARCHAR(100) UNIQUE NOT NULL,
     valor TEXT NOT NULL,
@@ -220,7 +220,7 @@ CREATE INDEX IF NOT EXISTS idx_clientes_telefono ON clientes (telefono);
 CREATE INDEX IF NOT EXISTS idx_clientes_tipo ON clientes (tipo_cliente);
 CREATE INDEX IF NOT EXISTS idx_clientes_estado ON clientes (estado);
 CREATE INDEX IF NOT EXISTS idx_ventas_fecha_estado ON ventas (fecha_venta, estado);
-CREATE INDEX IF NOT EXISTS idx_detalle_ventas_venta ON detalle_ventas (venta_id);
-CREATE INDEX IF NOT EXISTS idx_detalle_ventas_producto ON detalle_ventas (producto_id);
+CREATE INDEX IF NOT EXISTS idx_detalles_ventas_venta ON detalles_ventas (venta_id);
+CREATE INDEX IF NOT EXISTS idx_detalles_ventas_producto ON detalles_ventas (producto_id);
 
 COMMIT;

@@ -4,7 +4,7 @@ services:
     container_name: farmacia-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: farmacia
+      POSTGRES_DB: farmacia_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:

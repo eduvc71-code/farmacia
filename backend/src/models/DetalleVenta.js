@@ -49,7 +49,7 @@ module.exports = (sequelize) => {
       },
     },
     {
-      tableName: 'detalle_ventas',
+      tableName: 'detalles_ventas',
       timestamps: false,
       indexes: [{ fields: ['venta_id'] }, { fields: ['producto_id'] }],
     }
