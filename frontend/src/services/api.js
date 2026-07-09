@@ -1,30 +1,47 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000/api';
+import axios from 'axios';
 
-const getToken = () => localStorage.getItem('farmacia_token');
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000/api';
+const TOKEN_KEY = 'farmacia_token';
+const USER_KEY = 'farmacia_user';
 
-const request = async (path, options = {}) => {
-  const headers = {
+const api = axios.create({
+  baseURL: API_URL,
+  timeout: 30000,
+  headers: {
     'Content-Type': 'application/json',
-    ...(options.headers || {}),
-  };
+  },
+});
 
-  const token = getToken();
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      window.location.href = '/';
+    }
+
+    const message = error.response?.data?.message || error.response?.data?.error || 'Error en la solicitud';
+
+    return Promise.reject({
+      message,
+      status: error.response?.status,
+      data: error.response?.data,
+    });
   }
+);
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
-
-  const body = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(body.message || 'No se pudo completar la solicitud');
-  }
-
-  return body;
-};
-
-export { API_BASE_URL, request };
+export { API_URL, TOKEN_KEY, USER_KEY };
+export default api;

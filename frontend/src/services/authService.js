@@ -1,22 +1,16 @@
-import { request } from './api';
-
-const TOKEN_KEY = 'farmacia_token';
-const USER_KEY = 'farmacia_user';
+import api, { TOKEN_KEY, USER_KEY } from './api';
 
 const login = async ({ identifier, password }) => {
   const body = identifier.includes('@')
     ? { email: identifier, password }
     : { username: identifier, password };
 
-  const response = await request('/auth/login', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  });
+  const { data } = await api.post('/auth/login', body);
 
-  localStorage.setItem(TOKEN_KEY, response.token);
-  localStorage.setItem(USER_KEY, JSON.stringify(response.user));
+  localStorage.setItem(TOKEN_KEY, data.token);
+  localStorage.setItem(USER_KEY, JSON.stringify(data.user));
 
-  return response.user;
+  return data.user;
 };
 
 const logout = () => {

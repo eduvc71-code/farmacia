@@ -1,27 +1,18 @@
-import { request } from './api';
+import api from './api';
 
 const listProductos = async (params = {}) => {
-  const query = new URLSearchParams();
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
-      query.set(key, value);
-    }
-  });
-
-  const suffix = query.toString() ? `?${query.toString()}` : '';
-  return request(`/productos${suffix}`);
+  const { data } = await api.get('/productos', { params });
+  return data;
 };
 
-const createProducto = async (producto) =>
-  request('/productos', {
-    method: 'POST',
-    body: JSON.stringify(producto),
-  });
+const createProducto = async (producto) => {
+  const { data } = await api.post('/productos', producto);
+  return data;
+};
 
-const deleteProducto = async (id) =>
-  request(`/productos/${id}`, {
-    method: 'DELETE',
-  });
+const deleteProducto = async (id) => {
+  const { data } = await api.delete(`/productos/${id}`);
+  return data;
+};
 
 export { listProductos, createProducto, deleteProducto };
