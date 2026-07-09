@@ -1,0 +1,16 @@
+﻿{
+  "name": "farmacia-sistema",
+  "version": "1.0.0",
+  "description": "Sistema de farmacia con backend Express y frontend React",
+  "private": true,
+  "scripts": {
+    "backend": "npm --prefix backend run dev",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "start": "npm --prefix backend start"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
